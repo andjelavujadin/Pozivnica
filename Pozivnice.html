@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pozivnica - Rođendan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Montserrat,system-ui,Arial;
+      background:#111;
+      color:#f5f5f5;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .container{max-width:600px;margin:0 auto;padding:16px}
+    .portrait{
+      border-radius:12px;overflow:hidden;
+      border:3px solid #444;
+      margin:20px auto;
+      box-shadow:0 6px 14px rgba(0,0,0,0.6);
+      width:80%;
+    }
+    .portrait img{
+      width:100%;height:auto;display:block;
+      filter:grayscale(100%) contrast(1.1);
+    }
+
+    h1{margin:10px 0;font-family:'Playfair Display',serif;font-size:30px;color:#fff;text-align:center}
+    .info{margin:20px 0;display:flex;flex-direction:column;gap:10px;align-items:center}
+    .chip{background:#222;padding:10px 16px;border-radius:12px;font-weight:600;color:#f5f5f5;box-shadow:0 2px 6px rgba(255,255,255,0.05)}
+
+    .countdown{display:flex;justify-content:center;gap:10px;margin:25px 0;flex-wrap:wrap}
+    .unit{background:#222;padding:14px;border-radius:10px;min-width:70px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,0.6)}
+    .unit .num{font-size:22px;font-weight:700;color:#fff}
+    .unit .lab{font-size:12px;color:#aaa}
+
+    .map-link{text-align:center;margin:20px 0}
+    .map-link a{display:inline-block;padding:14px 20px;background:#fff;color:#111;border-radius:10px;font-weight:600;text-decoration:none;box-shadow:0 3px 8px rgba(0,0,0,0.4);transition:all .2s}
+    .map-link a:hover{background:#ddd}
+
+    .rsvp{margin-top:25px;background:#222;padding:20px;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,0.7)}
+    .rsvp h3{margin-top:0;margin-bottom:12px;font-size:20px;color:#fff}
+    .rsvp label{display:block;font-size:15px;margin:10px 0 5px;color:#ccc}
+    .rsvp input[type=text], .rsvp select{
+      width:100%;padding:12px;border-radius:8px;border:1px solid #555;background:#111;color:#f5f5f5;font-size:15px
+    }
+    .btn{padding:16px 20px;border-radius:10px;border:0;font-weight:700;cursor:pointer;font-size:16px;transition:all .2s}
+    .btn:hover{opacity:0.9}
+    .btn-gold{background:#fff;color:#111;box-shadow:0 4px 12px rgba(0,0,0,0.6)}
+
+    footer{margin:30px 0;text-align:center;color:#aaa;font-size:13px}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="portrait">
+      <img src="kraljica.jpg" alt="Pozivnica - portret">
+    </div>
+
+    <h1>Rođendansko veče</h1>
+
+    <div class="info">
+      <div class="chip">Restoran Toplik</div>
+      <div class="chip">18.10.2025</div>
+      <div class="chip">Početak: 21:00</div>
+      <div class="chip">Potvrdi do 10.10.2025</div>
+      <div class="chip">Dress code: Off White Elegance</div>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="unit"><div class="num" id="days">00</div><div class="lab">dana</div></div>
+      <div class="unit"><div class="num" id="hours">00</div><div class="lab">sati</div></div>
+      <div class="unit"><div class="num" id="minutes">00</div><div class="lab">min</div></div>
+      <div class="unit"><div class="num" id="seconds">00</div><div class="lab">sek</div></div>
+    </div>
+
+    <div class="map-link">
+      <a href="https://www.google.com/maps/search/?api=1&query=Restoran+Toplik" target="_blank">Otvori u Google Mapama</a>
+    </div>
+
+    <div class="rsvp" id="rsvpBox">
+      <h3>Potvrda dolaska</h3>
+      <label>Ime i prezime</label>
+      <input type="text" id="rname" placeholder="Tvoje ime">
+      <label>Dolaziš li?</label>
+      <select id="rgoing">
+        <option value="Da">Dolazim</option>
+        <option value="Ne">Nažalost ne mogu</option>
+      </select>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn btn-gold" id="sendRsvp">Pošalji</button>
+      </div>
+    </div>
+
+    <footer>
+      Vidimo se u restoranu Toplik — 18.10.2025. u 21:00
+    </footer>
+  </main>
+
+  <script>
+    const eventDate = new Date('2025-10-18T21:00:00');
+    function updateCountdown(){
+      const now = new Date();
+      let diff = eventDate.getTime() - now.getTime();
+      if(diff < 0) diff = 0;
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const minutes = Math.floor((diff / (1000*60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = days.toString().padStart(2,'0');
+      document.getElementById('hours').textContent = hours.toString().padStart(2,'0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2,'0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+
+    document.getElementById('sendRsvp').addEventListener('click', ()=>{
+      const name = document.getElementById('rname').value.trim();
+      const going = document.getElementById('rgoing').value;
+      if(!name){alert('Unesi ime i prezime.');return;}
+      const subject = encodeURIComponent('RSVP: Rođendan 18.10.2025');
+      const body = encodeURIComponent(`Ime i prezime: ${name}\nDolazi: ${going}`);
+      window.location.href = `mailto:andjela.braaids.13@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
